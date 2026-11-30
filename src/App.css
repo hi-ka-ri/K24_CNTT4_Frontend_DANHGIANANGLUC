@@ -1,6 +1,174 @@
-/* HOAN_THIEN: viết CSS cho bài làm tại đây (hoặc tách thành nhiều tệp CSS nhỏ). */
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f3f4f6;
   color: #1f2937;
+  font: 14px system-ui, sans-serif;
+}
+
+.site-header {
+  padding: 12px 24px;
+  background: #b91c1c;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.toolbar h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+button {
+  font: inherit;
+}
+
+.add-button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #b91c1c;
+  color: white;
+}
+
+.product-table {
+  width: 100%;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+}
+
+.product-table th,
+.product-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.product-table th {
+  background: #f7f8fa;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-inactive {
+  background: #e5e7eb;
+  color: #4b5563;
+}
+
+.sold-out {
+  color: #dc2626;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.row-actions button {
+  padding: 3px 9px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  background: white;
+  color: #374151;
+}
+
+.row-actions .delete-button {
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+@media (width < 768px) {
+  .site-header {
+    padding-inline: 16px;
+  }
+
+  .page {
+    padding: 16px 12px;
+  }
+
+  .toolbar h1 {
+    font-size: 20px;
+  }
+
+  .product-table,
+  .product-table tbody {
+    display: block;
+    background: transparent;
+  }
+
+  .product-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .product-table tbody tr {
+    display: block;
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: white;
+  }
+
+  .product-table td {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .product-table td::before {
+    content: attr(data-label);
+    color: #4b5563;
+    text-align: left;
+  }
+
+  .product-table td:first-child {
+    font-weight: 600;
+  }
+
+  .product-table .status {
+    justify-self: end;
+  }
+
+  .row-actions {
+    justify-content: flex-end;
+  }
 }
